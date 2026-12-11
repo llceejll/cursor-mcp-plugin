@@ -2,7 +2,7 @@
 
 Headless browser automation for AI agents — scrape, crawl, search, screenshot, and run multi-step research from Cursor.
 
-This repository is the Cursor plugin for the **Browserless MCP server** hosted at [`https://mcp.browserless.io/mcp`](https://mcp.browserless.io/mcp). The server speaks the [Model Context Protocol](https://modelcontextprotocol.io) over streamable HTTP, authenticated with a Bearer token.
+This repository is the Cursor plugin for the **Browserless MCP server** hosted at [`https://mcp.browserless.io/mcp`](https://mcp.browserless.io/mcp). The server uses the [Model Context Protocol](https://modelcontextprotocol.io) over streamable HTTP. The Marketplace plugin uses OAuth, and manual installs use a Bearer token.
 
 Part of **[Browserless](https://www.browserless.io/?utm_source=github&utm_medium=referral&utm_campaign=cursor-mcp-plugin&utm_content=top-banner)**: real browsers for AI agents and automation, in our cloud or yours.
 
@@ -51,7 +51,7 @@ See [docs/install-cursor.md](docs/install-cursor.md) for deeplink installs, proj
 
 ## Tools
 
-The main tools the hosted server exposes are below, along with 2 read-only resources (`browserless://status` and `browserless://api-docs`). The live list comes from the server, so it can include more. Full parameters in [docs/tools.md](docs/tools.md).
+The tables below list the main tools. The hosted server supplies the live tool list, which can vary by account. It also exposes two read-only resources (`browserless://status` and `browserless://api-docs`). See [docs/tools.md](docs/tools.md) for tool parameters.
 
 **Scrape & extract**
 
