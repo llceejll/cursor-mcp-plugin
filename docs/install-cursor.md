@@ -35,15 +35,13 @@ Replace `YOUR_BROWSERLESS_TOKEN` with a token from [browserless.io/signup/email]
 
 ### One-click deeplink
 
-Cursor's [deeplink format](https://cursor.com/docs/plugins/mcp/install-links) (`cursor://anysphere.cursor-deeplink/mcp/install?name=...&config=...`) pops an in-Cursor confirm dialog with the config pre-filled. Click this in any browser on a machine with Cursor installed:
+1. Open [Install with a Browserless API token](https://cursor.com/install-mcp?name=browserless&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vbWNwLmJyb3dzZXJsZXNzLmlvL21jcCIsImhlYWRlcnMiOnsiQXV0aG9yaXphdGlvbiI6IkJlYXJlciBZT1VSX0JST1dTRVJMRVNTX1RPS0VOIn19) and allow your browser to open Cursor.
+2. Confirm the prefilled `browserless` server configuration in Cursor.
+3. In `~/.cursor/mcp.json`, replace `YOUR_BROWSERLESS_TOKEN` with your Browserless API token, then restart Cursor.
 
-- **[Install with Bearer token](cursor://anysphere.cursor-deeplink/mcp/install?name=browserless&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vbWNwLmJyb3dzZXJsZXNzLmlvL21jcCIsImhlYWRlcnMiOnsiQXV0aG9yaXphdGlvbiI6IkJlYXJlciBZT1VSX0JST1dTRVJMRVNTX1RPS0VOIn19)** — token comes through as a placeholder; replace it before approving.
+If Cursor does not open, follow the [manual install steps](#manual-install-fallback).
 
-Cursor registers the `cursor://` URL handler the first time it launches. If clicking does nothing, open Cursor once and retry.
-
-> Cursor does not publish an HTTPS fallback (e.g. `https://cursor.com/install-mcp`). The `cursor://` scheme is the only supported install link.
-
-Regenerate the deeplink with `node scripts/build-deeplinks.mjs` if the server URL or default config changes.
+Regenerate the HTTPS install link with `node scripts/build-deeplinks.mjs` if the server URL or default config changes.
 
 ### Project-scoped install
 

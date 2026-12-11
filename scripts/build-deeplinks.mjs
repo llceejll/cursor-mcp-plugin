@@ -4,13 +4,8 @@
 // primary install path.
 // Run: node scripts/build-deeplinks.mjs
 //
-// Output is committed verbatim into README.md. Re-run when the server URL
-// or default config changes.
-//
-// Format reference: https://cursor.com/docs/plugins/mcp/install-links
-//   cursor://anysphere.cursor-deeplink/mcp/install?name=$NAME&config=$BASE64
-// Cursor does not publish an HTTPS fallback; the cursor:// scheme is the
-// only supported install link.
+// The HTTPS install link is used in docs/install-cursor.md.
+// Re-run when the server URL or default config changes.
 
 const SERVER_URL = "https://mcp.browserless.io/mcp";
 const NAME = "browserless";
@@ -21,13 +16,16 @@ const bearerCfg = {
   headers: { Authorization: "Bearer YOUR_BROWSERLESS_TOKEN" },
 };
 
-const enc = (obj) =>
-  Buffer.from(JSON.stringify(obj)).toString("base64url");
+const configJson = JSON.stringify(bearerCfg);
+const configBytes = Buffer.from(configJson);
+const configBase64Url = configBytes.toString("base64url");
 
-const deeplink = (cfg) =>
-  `cursor://anysphere.cursor-deeplink/mcp/install?name=${NAME}&config=${enc(cfg)}`;
+const installUrl = new URL("https://cursor.com/install-mcp");
+installUrl.searchParams.set("name", NAME);
+installUrl.searchParams.set("config", configBytes.toString("base64"));
 
 console.log(`\n# Bearer (paste token)`);
-console.log(`config (json): ${JSON.stringify(bearerCfg)}`);
-console.log(`config (base64url): ${enc(bearerCfg)}`);
-console.log(`deeplink: ${deeplink(bearerCfg)}`);
+console.log(`config (json): ${configJson}`);
+console.log(`config (base64url): ${configBase64Url}`);
+console.log(`deeplink: cursor://anysphere.cursor-deeplink/mcp/install?name=${NAME}&config=${configBase64Url}`);
+console.log(`install link: ${installUrl.href}`);
